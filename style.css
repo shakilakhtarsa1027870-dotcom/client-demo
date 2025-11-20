@@ -1,0 +1,128 @@
+:root{
+  --menu-width: 320px;      /* width of the menu panel */
+  --bg: #0f1720;            /* menu background */
+  --accent: #fff;           /* text color */
+  --item-size: 56px;        /* height of each item */
+  --item-gap: 14px;         /* vertical gap between items */
+  --curve-strength: 8deg;   /* rotation per step (bigger = stronger curve) */
+  --translate-step: 12px;   /* horizontal offset per step */
+  --transition: 320ms cubic-bezier(.22,.9,.32,1);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Arial;background:#f3f5f7;color:#111}
+
+/* Hamburger */
+.hamburger{
+  position:fixed;
+  left:14px; top:14px;
+  z-index:1200;
+  width:48px; height:48px;
+  display:flex;align-items:center;justify-content:center;
+  background:#fff;border-radius:10px;
+  box-shadow:0 8px 22px rgba(10,10,20,0.08);
+  cursor:pointer; user-select:none;
+  border:1px solid rgba(0,0,0,0.06);
+  font-size:22px;
+}
+
+/* Panel */
+.curve-menu {
+  position:fixed;
+  left: calc(-1 * var(--menu-width));
+  top:0;
+  width:var(--menu-width);
+  height:100vh;
+  background:var(--bg);
+  color:var(--accent);
+  padding-top:60px;
+  padding-left:22px;
+  padding-right:16px;
+  overflow-y:auto;
+  transition: left var(--transition);
+  z-index:1100;
+  box-shadow: 8px 0 36px rgba(0,0,0,0.22);
+}
+.curve-menu.open { left:0; }
+
+/* inner stack holds items */
+.menu-inner {
+  position:relative;
+  width:100%;
+  padding-bottom:40px;
+}
+
+/* Each item is separated: rounded pill, own transform, own background */
+.menu-item {
+  --i:0; /* index */
+  display:block;
+  height:var(--item-size);
+  line-height:var(--item-size);
+  margin-bottom:var(--item-gap);
+  text-decoration:none;
+  color:var(--accent);
+  font-weight:700;
+  font-size:18px;
+  padding:0 18px;
+  border-radius:40px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+  box-shadow: 0 6px 18px rgba(2,6,23,0.45);
+  transform-origin: left center;
+  transition: transform 260ms cubic-bezier(.22,.9,.32,1), box-shadow 200ms, background 200ms;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  width: calc(100% - 40px); /* keep pills slightly narrower so curve visible */
+  position:relative;
+  left:0; /* base */
+  will-change: transform;
+}
+
+/* Apply the curved offset individually */
+.menu-item{
+  transform:
+    rotate(calc((var(--i) - 2) * var(--curve-strength)))
+    translateX(calc(var(--i) * var(--translate-step)))
+    translateY(calc(var(--i) * 4px));
+}
+
+/* Hover/focus: pop the item out */
+.menu-item:hover, .menu-item:focus {
+  transform:
+    rotate(calc((var(--i) - 2) * var(--curve-strength)))
+    translateX(calc(var(--i) * var(--translate-step) + 12px))
+    translateY(calc(var(--i) * 4px))
+    scale(1.03);
+  box-shadow: 0 12px 34px rgba(2,6,23,0.5);
+  background: linear-gradient(90deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+  outline: none;
+}
+
+/* small caption */
+.menu-item small {
+  display:block;
+  font-weight:600;
+  font-size:12px;
+  opacity:0.85;
+  margin-top:-6px;
+}
+
+/* left-aligned icon placeholder */
+.menu-icon {
+  width:36px;height:36px;border-radius:10px;
+  background: rgba(255,255,255,0.06);
+  display:flex;align-items:center;justify-content:center;font-size:16px;
+  flex-shrink:0;
+}
+
+/* page content to test overlay */
+main{
+  padding:36px;
+  max-width:1000px;
+  margin:0 auto;
+}
+
+@media (max-width:420px){
+  :root{ --menu-width:280px; --item-size:52px; --translate-step:10px; --item-gap:12px; }
+  .hamburger{ left:10px; top:10px; }
+}

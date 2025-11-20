@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Separated Curved Hamburger Menu</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Note type="button" to avoid form-submit behavior -->
+  <button class="hamburger" id="hamburger" type="button" aria-expanded="false" aria-controls="curveMenu" title="Open menu">☰</button>
+
+  <nav id="curveMenu" class="curve-menu" aria-hidden="true" aria-label="Main menu">
+    <div class="menu-inner" id="menuInner">
+      <!-- Items injected by script.js -->
+    </div>
+  </nav>
+
+  <main>
+    <h1>Demo Page</h1>
+    <p>This demo shows each menu item as a separate curved lane. The menu itself is scrollable if items overflow.</p>
+    <p>Try opening the menu and hovering or tabbing through items. Open browser DevTools (F12) → Console if it doesn't work.</p>
+    <p style="height:1000px"></p>
+  </main>
+
+  <!-- Always load script at end of body; script waits for DOMContentLoaded too -->
+  <script src="main.js"></script>
+</body>
+</html>
